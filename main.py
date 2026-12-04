@@ -1,15 +1,12 @@
-import json,os,re
-W=lambda s:re.findall(r'[^\W_]+',s)
-N=lambda s:[*dict.fromkeys(w for w in W(s)if w!='I'and w[0].isupper())]
-I=os.getenv('MAKEFUN_INPUT_DIR','/input');O=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
-for f in os.listdir(I):
- n,g,H,m=json.load(open(I+'/'+f,'rb')).values()
- mw={w.lower()for w in W(m)if len(w)>2}
- R=[]
- for h in H:
-  l=h[6:]
-  if h[:6]=='user: 'and mw&{w.lower()for w in W(l)if len(w)>2}:R+=N(l)
- r=' '.join([n,'yay hug nap safe vent hype visit game'.split()['hstxgelb'.index(g[2]if g[0]=='a'else g[0])]]+R)
- C=[h[11:]for h in H if h[:11]=='companion: ']
- if C and[*map(str.lower,W(r))]==[*map(str.lower,W(C[-1]))]:r+=' a'
- open(O+'/'+f[:-3]+'.out','w').write(json.dumps({'reply':r,'remember':N(m)})+'\n')
+import os,re,json
+w=lambda n:re.findall(r'\w+',n)
+d=lambda n:[v.lower()for v in w(n)]
+n=lambda n:{v.lower()for v in w(n)if v[2:]}
+r=lambda n:[*{v:v for v in w(n)if v[0].isupper()and v!='I'}]
+for s in os.listdir('/input'):
+ a,e,t,p=json.load(open('/input/'+s,'rb')).values();l,c,i=[],[],n(p)
+ for v in t:
+  if v<'f':c=d(v[11:])
+  elif i&n(v[6:]):l+=r(v[6:])
+ b=' '.join([a,'game safe vent yay nap hug visit hype'.split()['bxghtsle'.find(e[2*(e<'b')])]]+l);b+=' a'*(d(b)==c)
+ open('/output/'+s[:-3]+'.out','w').write(json.dumps(dict(reply=b,remember=r(p)))+'\n')
